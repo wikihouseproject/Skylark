@@ -7,6 +7,19 @@ For more information, product guides, support services, and terms & conditions, 
 - https://www.wikihouse.cc  
 - https://www.wikihouse.cc/terms  
 
+## Preview a Skylark 150 part in a browser
+
+You can make a 2D preview from a part's DXF file in a `_cnc` folder using the open-source [CADCraft CLI](https://github.com/storytold/cadcraft/releases/tag/v0.22.1).
+With `cadcraft-cli` on your PATH, run the following command from the root of the repository.
+
+```sh
+cadcraft-cli convert SKYLARK150/Openings/W-O-M-2/W-O-M-2_cnc/W-O-M-2-C.dxf W-O-M-2-C-preview.svg
+```
+
+Open `W-O-M-2-C-preview.svg` in a browser. You should see the outline of part C and its internal features. Zoom in to read the light yellow part label.
+
+Use the SVG for viewing only. It does not verify scale, dimensions or machining operations. Do not use it for fabrication.
+
 ## Notes on this release
 
 Skylark v1.0 is the result of years of testing, iteration and improvement. It represents the simplest and most flexible version of the WikiHouse system so far.
