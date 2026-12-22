@@ -1,0 +1,31 @@
+name: Skylark 150 production drawings
+
+on:
+  pull_request:
+  push:
+    paths:
+      - 'SKYLARK150/**'
+      - 'scripts/**'
+      - '.github/workflows/check-dxfs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check-dxfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /SKYLARK150/**/*_cnc/
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python -m unittest discover -s scripts
+      - run: python scripts/check_dxfs.py
